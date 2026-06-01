@@ -1,0 +1,2 @@
+/** Script inline para aplicar tema antes del paint (evita parpadeo). */
+export const THEME_INIT_SCRIPT = `(function(){try{var k="pos-market-theme";var s=JSON.parse(localStorage.getItem(k)||'{"mode":"system","palette":"classic"}');var m=s.mode||"system";var p=s.palette||"classic";var dark=m==="dark"||(m==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-palette",p);document.documentElement.classList.toggle("dark",dark);}catch(e){}})();`;

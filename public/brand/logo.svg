@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none" role="img" aria-label="Mercatto">
+  <rect x="0" y="0" width="40" height="40" rx="10" fill="currentColor"/>
+  <path d="M10 28V12l6 10 4-10 4 10 6-10v16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 30h24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <text x="50" y="27" fill="currentColor" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">Mercatto</text>
+</svg>

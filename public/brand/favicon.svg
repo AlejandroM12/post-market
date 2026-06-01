@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Mercatto">
+  <rect width="64" height="64" rx="16" fill="#e11d48"/>
+  <path d="M16 44V20l10 16 6-16 6 16 10-16v24" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 46h36" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+</svg>
