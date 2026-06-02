@@ -10,14 +10,8 @@ create index if not exists products_tenant_category_idx
 comment on column public.products.category is
   'Categoría del producto (ej. Bebidas, Lácteos). Nullable = sin categoría.';
 
--- Asigna categorías al catálogo seed existente (por nombre)
-update public.products set category = 'Bebidas'
-where category is null and (
-  name ilike '%coca%' or name ilike '%sprite%' or name ilike '%fanta%'
-  or name ilike '%agua%' or name ilike '%jugo%' or name ilike '%bebida%'
-  or name ilike '%té %' or name ilike '%te %' or name ilike '%energética%'
-  or name ilike '%isotónica%'
-);
+-- Asigna categorías al catálogo seed existente (por nombre).
+-- Orden: categorías específicas primero; Bebidas al final (evita falsos positivos).
 
 update public.products set category = 'Lácteos'
 where category is null and (
@@ -53,6 +47,8 @@ update public.products set category = 'Limpieza'
 where category is null and (
   name ilike '%detergente%' or name ilike '%lavavajilla%' or name ilike '%cloro%'
   or name ilike '%papel hig%' or name ilike '%servilleta%'
+  or name ilike '%desodorante%' or name ilike '%shampoo%'
+  or name ilike '%jabón%' or name ilike '%jabon%' or name ilike '%pasta dental%'
 );
 
 update public.products set category = 'Abarrotes'
@@ -60,6 +56,15 @@ where category is null and (
   name ilike '%arroz%' or name ilike '%fideo%' or name ilike '%aceite%'
   or name ilike '%azúcar%' or name ilike '%azucar%' or name ilike '%sal %'
   or name ilike '%atún%' or name ilike '%atun%'
+);
+
+update public.products set category = 'Bebidas'
+where category is null and (
+  name ilike '%coca%' or name ilike '%sprite%' or name ilike '%fanta%'
+  or name ilike '%agua%' or name ilike '%jugo%' or name ilike '%bebida%'
+  or name ilike '%té %' or name ilike '% té %' or name ilike 'té %'
+  or name ilike '% te %' or name ilike 'te %'
+  or name ilike '%energética%' or name ilike '%isotónica%'
 );
 
 update public.products set category = 'Otros'

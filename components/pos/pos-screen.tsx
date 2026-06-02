@@ -520,7 +520,7 @@ export function PosScreen() {
                     aria-label={`${product.name}, ${formatUnitPrice(product)}`}
                     onClick={() => handleProductPick(product)}
                     className={cn(
-                      "flex min-h-[4.5rem] items-start gap-2.5 rounded-lg border border-border/70 bg-card p-2.5 text-left transition-all duration-150",
+                      "flex min-h-[4.5rem] items-start gap-2.5 overflow-hidden rounded-lg border border-border/70 bg-card p-2.5 text-left transition-all duration-150",
                       "hover:border-border hover:bg-accent/80 hover:shadow-sm active:scale-[0.98]",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                       flashProductId === product.id &&
@@ -541,11 +541,15 @@ export function PosScreen() {
                       <span className="line-clamp-2 text-sm font-semibold leading-snug text-foreground">
                         {product.name}
                       </span>
-                      <div className="mt-auto flex items-center justify-between gap-1.5">
-                        <span className="text-sm font-bold tabular-nums text-foreground">
-                          {formatUnitPrice(product)}
+                      <div className="mt-auto flex min-w-0 items-center gap-1 overflow-hidden">
+                        <span className="min-w-0 truncate text-sm font-bold tabular-nums text-foreground">
+                          {product.is_weight_based
+                            ? formatCurrency(product.price)
+                            : formatUnitPrice(product)}
                         </span>
-                        {product.is_weight_based ? <WeightBadge /> : null}
+                        {product.is_weight_based ? (
+                          <WeightBadge compact />
+                        ) : null}
                       </div>
                     </div>
                   </button>

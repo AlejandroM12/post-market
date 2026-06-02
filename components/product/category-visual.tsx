@@ -89,15 +89,24 @@ export function CategoryVisual({
   );
 }
 
-export function WeightBadge({ className }: { className?: string }) {
+export function WeightBadge({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border border-primary/25 bg-primary/8 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-primary uppercase",
+        "inline-flex shrink-0 items-center rounded-full border border-primary/25 bg-primary/8 font-medium tracking-wide text-primary uppercase",
+        compact
+          ? "px-1 py-px text-[9px] leading-none"
+          : "px-1.5 py-0.5 text-[10px]",
         className,
       )}
     >
-      Por kg
+      {compact ? "/kg" : "Por kg"}
     </span>
   );
 }
