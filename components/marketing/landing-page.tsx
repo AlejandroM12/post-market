@@ -6,6 +6,7 @@ import {
   BarChart3,
   Check,
   Package,
+  Palette,
   Printer,
   ScanLine,
   Scale,
@@ -35,7 +36,7 @@ const NAV = [
   { href: "#planes", label: "Planes" },
 ] as const;
 
-const BENEFIT_ICONS = [Zap, Package, Users, BarChart3] as const;
+const BENEFIT_ICONS = [Zap, Package, Users, BarChart3, Palette] as const;
 
 const SHOWCASE_ICONS: Record<LandingShowcaseId, typeof Zap> = {
   pos: ScanLine,
@@ -150,6 +151,7 @@ export function LandingPage() {
               { icon: ScanLine, label: "Escaneo rápido" },
               { icon: BarChart3, label: "Reportes claros" },
               { icon: Users, label: "Cajero y supervisor" },
+              { icon: Palette, label: "Modo claro u oscuro" },
               { icon: Shield, label: "Datos de tu negocio aislados" },
             ].map(({ icon: Icon, label }) => (
               <span key={label} className="inline-flex items-center gap-2 font-medium">
@@ -167,11 +169,12 @@ export function LandingPage() {
               Todo lo que tu negocio necesita
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Caja, stock, historial y reportes. Un solo sistema, sin complicaciones.
+              Caja, stock, historial, reportes y apariencia personalizable. Un solo
+              sistema, sin complicaciones.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {BRAND_FEATURES.map((feature, index) => {
               const Icon = BENEFIT_ICONS[index] ?? Check;
               return (
@@ -319,6 +322,10 @@ export function LandingPage() {
               <li className="flex items-center gap-2">
                 <Check className="size-4 shrink-0 text-primary" />
                 Caja, stock e historial incluidos
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="size-4 shrink-0 text-primary" />
+                Modo claro, oscuro y color de acento incluidos
               </li>
               <li className="flex items-center gap-2">
                 <Check className="size-4 shrink-0 text-primary" />

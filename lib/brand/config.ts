@@ -31,6 +31,11 @@ export const BRAND_FEATURES = [
     description:
       "Ventas, movimientos y reportes claros para entender cómo le va a tu negocio.",
   },
+  {
+    title: "Apariencia a tu medida",
+    description:
+      "Modo claro, oscuro o automático. Elegí el color de acento de tu negocio desde Configuración.",
+  },
 ] as const;
 
 export const LANDING_SHOWCASE = [
