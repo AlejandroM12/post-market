@@ -14,33 +14,60 @@ export const BRAND_FEATURES = [
   {
     title: "Caja ultrarrápida",
     description:
-      "Escaneo, búsqueda y cobro en segundos. Atajos de teclado y foco automático en el scanner.",
+      "Escaneo, búsqueda y cobro en segundos. Diseñada para atender sin filas.",
   },
   {
     title: "Stock en tiempo real",
     description:
-      "Inventario actualizado con cada venta. Alertas de stock bajo y ajustes con historial.",
+      "Inventario actualizado con cada venta. Alertas cuando un producto se está agotando.",
   },
   {
     title: "Roles y permisos",
     description:
-      "Cajeros en caja, supervisores con acceso completo. Multi-tenant listo para escalar.",
+      "Cajeros en caja, supervisores con acceso completo. Cada persona ve lo que necesita.",
   },
   {
     title: "Historial e informes",
     description:
-      "Ventas, movimientos e importaciones. Gráficos y top productos para decidir mejor.",
+      "Ventas, movimientos y reportes claros para entender cómo le va a tu negocio.",
+  },
+] as const;
+
+export const LANDING_SHOWCASE = [
+  {
+    id: "pos",
+    eyebrow: "Caja rápida",
+    title: "Escaneá productos y cobrá en segundos",
+    description:
+      "Interfaz pensada para el mostrador: scanner siempre listo, productos visuales y carrito claro.",
+    image: "/brand/screenshots/pos.png",
   },
   {
-    title: "Productos por peso",
+    id: "dashboard",
+    eyebrow: "Dashboard",
+    title: "Visualizá ventas, stock y métricas en tiempo real",
     description:
-      "Verdulería y carnicería con precio por kilo. Badge claro y flujo de cobro integrado.",
+      "Resumen del día, tendencias y alertas importantes desde un panel simple y directo.",
+    image: "/brand/screenshots/dashboard.png",
   },
   {
-    title: "Tu marca, tu estilo",
+    id: "stock",
+    eyebrow: "Control de stock",
+    title: "Gestioná inventario y alertas desde un solo lugar",
     description:
-      "Modo claro u oscuro, paletas de acento y datos del negocio en tickets e impresión.",
+      "Estados crítico, bajo y normal. Ajustes con historial para saber qué pasó y cuándo.",
+    image: null,
   },
+] as const;
+
+export type LandingShowcaseId = (typeof LANDING_SHOWCASE)[number]["id"];
+
+export const LANDING_COMPATIBILITY = [
+  { label: "Lector de código de barras", detail: "USB o Bluetooth" },
+  { label: "Impresora térmica", detail: "Tickets al instante" },
+  { label: "Productos por peso", detail: "Verdulería y carnicería" },
+  { label: "Pantalla táctil", detail: "Ideal para mostrador" },
+  { label: "PLU de balanza", detail: "Códigos de 5 dígitos" },
 ] as const;
 
 export const BRAND_SCREENSHOTS = [

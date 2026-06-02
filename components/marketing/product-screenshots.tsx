@@ -16,22 +16,25 @@ type ProductScreenshotProps = {
   id: BrandScreenshotId;
   className?: string;
   active?: boolean;
+  frameless?: boolean;
 };
 
 export function ProductScreenshot({
   id,
   className,
   active = true,
+  frameless = false,
 }: ProductScreenshotProps) {
   return (
     <div
       className={cn(
         "overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xl shadow-black/20 ring-1 ring-white/5 transition-opacity duration-300",
         !active && "opacity-40",
+        frameless && "rounded-none border-0 shadow-none ring-0",
         className,
       )}
     >
-      <ScreenshotChrome id={id} />
+      {!frameless ? <ScreenshotChrome id={id} /> : null}
       {id === "pos" ? <PosScreenshot /> : null}
       {id === "dashboard" ? <DashboardScreenshot /> : null}
       {id === "stock" ? <StockScreenshot /> : null}
@@ -77,7 +80,7 @@ function PosScreenshot() {
             { name: "Tomate kg", cat: "Verdulería", price: "$1.590", color: "#22c55e" },
             { name: "Coca-Cola", cat: "Bebidas", price: "$1.100", color: "#3b82f6" },
             { name: "Detergente", cat: "Limpieza", price: "$2.490", color: "#6366f1" },
-            { name: "Jamón", cat: "Fiambres", price: "$3.200", color: "#f97316" },
+            { name: "Jamón", cat: "Carnicería", price: "$3.200", color: "#f97316" },
           ].map((item) => (
             <div
               key={item.name}
